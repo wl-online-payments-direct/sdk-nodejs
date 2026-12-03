@@ -87,7 +87,7 @@ export function getObfuscated(input: any, context: SdkContext, caseInsensitive =
   if (typeof input === "string") {
     try {
       input = JSON.parse(input);
-    } catch (e) {
+    } catch {
       const logger = context.getLogger();
       if (context.isLoggingEnabled()) {
         logger("warn", "Cannot parse input to JSON: " + input);

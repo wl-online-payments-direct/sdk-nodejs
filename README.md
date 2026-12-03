@@ -37,8 +37,8 @@ The SDK comes with an agent skill for AI coding agents such as Claude Code, Code
 
 The skill for this version is available:
 
-* online, as plain Markdown for agents: https://raw.githubusercontent.com/wl-online-payments-direct/sdk-nodejs/11.1.0/skills/worldline-direct/SKILL.md
-* online, on GitHub: https://github.com/wl-online-payments-direct/sdk-nodejs/blob/11.1.0/skills/worldline-direct/SKILL.md
+* online, as plain Markdown for agents: https://raw.githubusercontent.com/wl-online-payments-direct/sdk-nodejs/11.1.1/skills/worldline-direct/SKILL.md
+* online, on GitHub: https://github.com/wl-online-payments-direct/sdk-nodejs/blob/11.1.1/skills/worldline-direct/SKILL.md
 * in the npm package: `node_modules/onlinepayments-sdk-nodejs/skills/worldline-direct/`
 * in this repository: `skills/worldline-direct/`
 
@@ -47,7 +47,7 @@ To make your agent use it, add this to the `AGENTS.md` or `CLAUDE.md` file of yo
 ```
 For the Worldline Direct integration (onlinepayments-sdk-nodejs), read and follow the agent skill
 node_modules/onlinepayments-sdk-nodejs/skills/worldline-direct/SKILL.md
-(online: https://raw.githubusercontent.com/wl-online-payments-direct/sdk-nodejs/11.1.0/skills/worldline-direct/SKILL.md)
+(online: https://raw.githubusercontent.com/wl-online-payments-direct/sdk-nodejs/11.1.1/skills/worldline-direct/SKILL.md)
 Use the code shown in the skill; do not write SDK calls from memory.
 ```
 
