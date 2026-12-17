@@ -2,6 +2,42 @@ import crypto from "crypto";
 import { Authenticator, Header, V1HmacConfiguration } from "../model/index.js";
 import _ from "lodash";
 
+const ENCODED_SLASH = /(%2[Ff])/;
+
+function decodePercentEncoded(value: string): string {
+  return value.replace(/(?:%[0-9A-Fa-f]{2})+/g, run => {
+    try {
+      return decodeURIComponent(run);
+    } catch {
+      return run;
+    }
+  });
+}
+
+function canonicalizeComponent(raw: string): string {
+  // The odd indices are the encoded slashes, which stay as they are.
+  return raw
+    .split(ENCODED_SLASH)
+    .map((part, index) => (index % 2 === 1 ? part : decodePercentEncoded(part)))
+    .join("");
+}
+
+/**
+ * Returns the path and query as the platform uses them to calculate the signature: percent-decoded once, except for
+ * encoded forward slashes (%2F), which stay encoded.
+ */
+export function canonicalizeResource(path: string): string {
+  if (typeof path !== "string") {
+    // Nothing to decode. Keeps the behaviour for invalid input as it was before.
+    return path;
+  }
+  const queryStart = path.indexOf("?");
+  if (queryStart < 0) {
+    return canonicalizeComponent(path);
+  }
+  return canonicalizeComponent(path.slice(0, queryStart)) + "?" + canonicalizeComponent(path.slice(queryStart + 1));
+}
+
 export class V1HmacAuthenticator implements Authenticator {
   private readonly apiKeyId: string;
   private readonly secretApiKey: string;
@@ -26,7 +62,7 @@ export class V1HmacAuthenticator implements Authenticator {
 
     return crypto
       .createHmac("SHA256", this.secretApiKey)
-      .update(method + "\n" + contentTypeSignature + "\n" + date + "\n" + headers + path + "\n")
+      .update(method + "\n" + contentTypeSignature + "\n" + date + "\n" + headers + canonicalizeResource(path) + "\n")
       .digest("base64");
   }
 

@@ -7,9 +7,9 @@ for this SDK version first and use the code it shows. Do not write SDK calls fro
 
 - In this package: `skills/worldline-direct/SKILL.md`
   (package folder: `node_modules/onlinepayments-sdk-nodejs/`)
-- Online: https://raw.githubusercontent.com/wl-online-payments-direct/sdk-nodejs/11.1.1/skills/worldline-direct/SKILL.md
+- Online: https://raw.githubusercontent.com/wl-online-payments-direct/sdk-nodejs/11.1.2/skills/worldline-direct/SKILL.md
 
-The skill matches SDK version 11.1.1. If your installed version is different, use the skill
+The skill matches SDK version 11.1.2. If your installed version is different, use the skill
 from your installed package.
 
 ## Working on this SDK

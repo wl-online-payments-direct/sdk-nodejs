@@ -15,13 +15,14 @@ async function prepareRequest(request: SdkRequest, sdkContext: SdkContext, optio
     let separator = "?";
     for (const key in request.paymentContext) {
       if (key !== "extraHeaders" && key !== "idempotence" && key !== "gzip") {
+        const encodedKey = encodeURIComponent(key);
         if (Array.isArray(request.paymentContext[key])) {
           for (const value in request.paymentContext[key]) {
-            path += `${separator + key}=${request.paymentContext[key][value]}`;
+            path += `${separator + encodedKey}=${encodeURIComponent(String(request.paymentContext[key][value]))}`;
             separator = "&";
           }
         } else {
-          path += `${separator + key}=${request.paymentContext[key]}`;
+          path += `${separator + encodedKey}=${encodeURIComponent(String(request.paymentContext[key]))}`;
           separator = "&";
         }
       }
